@@ -1,0 +1,1486 @@
+{
+  "name": "estonia-online-voting",
+  "title": "Estonia Online Voting by Party and Municipality",
+  "description": "Two in three Reform Party votes in Estonia's 2023 parliamentary election were cast online, against 28% for EKRE. Online and paper votes by party and municipality at every national and local election since 2013.",
+  "keywords": [
+    "Estonia online voting",
+    "Estonia internet voting statistics",
+    "i-voting Estonia",
+    "e-voting by party",
+    "Estonia election results by municipality",
+    "online vs paper votes",
+    "electronic voting data",
+    "Riigikogu election results"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "State Electoral Office of Estonia, open data on elections since 2021",
+      "path": "https://opendata.valimised.ee/en"
+    },
+    {
+      "title": "State Electoral Office of Estonia, open data on elections 2013 to 2019 (zip files)",
+      "path": "https://www.valimised.ee/en/archive/open-data-estonian-elections"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 900,
+    "gate": {
+      "maxKeyLoss": 0,
+      "resources": {
+        "votes-by-party": {
+          "key": [
+            "election_date",
+            "party"
+          ],
+          "dateField": "election_date",
+          "minRows": 101
+        },
+        "votes-by-municipality": {
+          "key": [
+            "election_date",
+            "municipality_code"
+          ],
+          "dateField": "election_date",
+          "minRows": 1195
+        },
+        "votes-by-municipality-and-party": {
+          "key": [
+            "election_date",
+            "municipality_code",
+            "party"
+          ],
+          "dateField": "election_date",
+          "minRows": 9700
+        },
+        "elections": {
+          "key": [
+            "election_date"
+          ],
+          "dateField": "election_date",
+          "minRows": 10
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "votes-by-party",
+      "path": "data/votes-by-party.csv",
+      "title": "Online and paper votes by party, whole country",
+      "description": "One row per party and election. Votes from abroad are included.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "election_date",
+          "party"
+        ],
+        "fields": [
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election day. Online voting ends before it."
+          },
+          {
+            "name": "election_type",
+            "type": "string",
+            "description": "Parliamentary, Local or European."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party, by a common English name. Local lists are the electoral coalitions that stand in one municipality, added together. A few small parties keep their Estonian name."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Valid votes for the party, online and on paper."
+          },
+          {
+            "name": "online_votes",
+            "type": "integer",
+            "description": "Votes cast online that counted. An online vote replaced by a paper vote is not included."
+          },
+          {
+            "name": "paper_votes",
+            "type": "integer",
+            "description": "Valid paper votes: votes minus online_votes."
+          },
+          {
+            "name": "online_share_pct",
+            "type": "number",
+            "description": "Online votes as a percent of votes. Blank if there were no votes."
+          },
+          {
+            "name": "share_of_all_votes_pct",
+            "type": "number",
+            "description": "The party's percent of all valid votes: its result."
+          },
+          {
+            "name": "share_of_online_votes_pct",
+            "type": "number",
+            "description": "The party's percent of the online votes."
+          },
+          {
+            "name": "share_of_paper_votes_pct",
+            "type": "number",
+            "description": "The party's percent of the paper votes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "votes-by-municipality",
+      "path": "data/votes-by-municipality.csv",
+      "title": "Online and paper votes by municipality",
+      "description": "One row per municipality and election.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "election_date",
+          "municipality_code"
+        ],
+        "fields": [
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election day. Online voting ends before it."
+          },
+          {
+            "name": "election_type",
+            "type": "string",
+            "description": "Parliamentary, Local or European."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County. Tallinn is in Harju and Tartu city in Tartu."
+          },
+          {
+            "name": "municipality",
+            "type": "string",
+            "description": "Municipality, in Estonian: vald is a rural municipality, linn a city or town. Borders changed in 2017."
+          },
+          {
+            "name": "municipality_code",
+            "type": "string",
+            "description": "Code in EHAK, Estonia's official list of places. Four digits, with leading zeros."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Valid votes in the municipality, online and on paper."
+          },
+          {
+            "name": "online_votes",
+            "type": "integer",
+            "description": "Votes cast online that counted. An online vote replaced by a paper vote is not included."
+          },
+          {
+            "name": "paper_votes",
+            "type": "integer",
+            "description": "Valid paper votes: votes minus online_votes."
+          },
+          {
+            "name": "online_share_pct",
+            "type": "number",
+            "description": "Online votes as a percent of votes. Blank if there were no votes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "votes-by-municipality-and-party",
+      "path": "data/votes-by-municipality-and-party.csv",
+      "title": "Online and paper votes by municipality and party",
+      "description": "One row per municipality, party and election. Local lists appear one by one, under their own names.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "election_date",
+          "municipality_code",
+          "party"
+        ],
+        "fields": [
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election day. Online voting ends before it."
+          },
+          {
+            "name": "election_type",
+            "type": "string",
+            "description": "Parliamentary, Local or European."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County. Tallinn is in Harju and Tartu city in Tartu."
+          },
+          {
+            "name": "municipality",
+            "type": "string",
+            "description": "Municipality, in Estonian: vald is a rural municipality, linn a city or town. Borders changed in 2017."
+          },
+          {
+            "name": "municipality_code",
+            "type": "string",
+            "description": "Code in EHAK, Estonia's official list of places. Four digits, with leading zeros."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party, by a common English name. Local lists keep their Estonian names."
+          },
+          {
+            "name": "votes",
+            "type": "integer",
+            "description": "Valid votes for the party, online and on paper."
+          },
+          {
+            "name": "online_votes",
+            "type": "integer",
+            "description": "Votes cast online that counted. An online vote replaced by a paper vote is not included."
+          },
+          {
+            "name": "paper_votes",
+            "type": "integer",
+            "description": "Valid paper votes: votes minus online_votes."
+          },
+          {
+            "name": "online_share_pct",
+            "type": "number",
+            "description": "Online votes as a percent of votes. Blank if there were no votes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "elections",
+      "path": "data/elections.csv",
+      "title": "Voters, turnout and online voting by election",
+      "description": "One row per election.",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "election_date"
+        ],
+        "fields": [
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election day. Online voting ends before it."
+          },
+          {
+            "name": "election_type",
+            "type": "string",
+            "description": "Parliamentary, Local or European."
+          },
+          {
+            "name": "eligible_voters",
+            "type": "integer",
+            "description": "People on the voter list. In the 2023 parliamentary election it also held 85,000 people registered abroad."
+          },
+          {
+            "name": "voters",
+            "type": "integer",
+            "description": "People who voted, with invalid paper ballots."
+          },
+          {
+            "name": "turnout_pct",
+            "type": "number",
+            "description": "Voters as a percent of eligible voters. Not comparable across the change to the voter list."
+          },
+          {
+            "name": "online_voters",
+            "type": "integer",
+            "description": "People whose online vote counted."
+          },
+          {
+            "name": "paper_voters",
+            "type": "integer",
+            "description": "People who voted on paper: voters minus online_voters."
+          },
+          {
+            "name": "online_share_pct",
+            "type": "number",
+            "description": "Online voters as a percent of voters."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "online-and-paper-results",
+      "title": "Online voters put Reform first in 2023 with 42%; paper voters put EKRE first with 24%",
+      "description": "Each party's share of the online votes and of the paper votes in the March 2023 parliamentary election, for the six parties that won seats. Reform won overall with 31%. It took 42% online and 20% on paper. EKRE, second overall with 16%, led on paper and came fifth online with 9%.",
+      "resources": [
+        "votes-by-party"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.election_date) ? utcyear(datum.election_date) : toNumber(slice(datum.election_date, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr == 2023 && datum.election_type == 'Parliamentary'"
+          },
+          {
+            "calculate": "datum.party == \"EKRE (Conservative People's Party)\" ? 'EKRE' : datum.party == 'Social Democratic Party' ? 'Social Democrats' : replace(datum.party, ' Party', '')",
+            "as": "p"
+          },
+          {
+            "filter": "indexof([\"Reform\", \"EKRE\", \"Centre\", \"Estonia 200\", \"Social Democrats\", \"Isamaa\"], datum.p) >= 0"
+          },
+          {
+            "calculate": "toNumber(datum.share_of_online_votes_pct)",
+            "as": "on"
+          },
+          {
+            "calculate": "toNumber(datum.share_of_paper_votes_pct)",
+            "as": "pa"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#c4c8cf",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "pa",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "x2": {
+                "field": "on"
+              },
+              "tooltip": [
+                {
+                  "field": "p",
+                  "type": "nominal",
+                  "title": "Party"
+                },
+                {
+                  "field": "on",
+                  "type": "quantitative",
+                  "title": "Share of online votes, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "pa",
+                  "type": "quantitative",
+                  "title": "Share of paper votes, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "circle",
+              "size": 130,
+              "color": "#8b929d",
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "pa",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "p",
+                  "type": "nominal",
+                  "title": "Party"
+                },
+                {
+                  "field": "on",
+                  "type": "quantitative",
+                  "title": "Share of online votes, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "pa",
+                  "type": "quantitative",
+                  "title": "Share of paper votes, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "circle",
+              "size": 130,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "on",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "p",
+                  "type": "nominal",
+                  "title": "Party"
+                },
+                {
+                  "field": "on",
+                  "type": "quantitative",
+                  "title": "Share of online votes, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "pa",
+                  "type": "quantitative",
+                  "title": "Share of paper votes, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.on > datum.pa"
+              },
+              {
+                "calculate": "format(datum.on, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 10,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "on",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.on <= datum.pa"
+              },
+              {
+                "calculate": "format(datum.on, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -10,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "on",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.on > datum.pa"
+              },
+              {
+                "calculate": "format(datum.pa, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -10,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "pa",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.on <= datum.pa"
+              },
+              {
+                "calculate": "format(datum.pa, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 10,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "pa",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.p == 'Reform'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -17,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "on",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "value": "Online"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.p == 'Reform'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "dy": -17,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280"
+            },
+            "encoding": {
+              "y": {
+                "field": "p",
+                "type": "nominal",
+                "sort": [
+                  "Reform",
+                  "EKRE",
+                  "Centre",
+                  "Estonia 200",
+                  "Social Democrats",
+                  "Isamaa"
+                ],
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "EKRE",
+                    "Centre",
+                    "Estonia 200",
+                    "Social Democrats",
+                    "Isamaa"
+                  ],
+                  "paddingInner": 0.4,
+                  "paddingOuter": 0.6
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 13,
+                  "labelColor": "#111827",
+                  "labelPadding": 8,
+                  "labelLimit": 130
+                }
+              },
+              "x": {
+                "field": "pa",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    50
+                  ]
+                },
+                "axis": {
+                  "title": "Share of votes, %",
+                  "values": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "value": "Paper"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "online-share-by-party",
+      "title": "Two in three Reform votes came in online in 2023, and Centre's online share has tripled since 2015",
+      "description": "The share of each party's own votes that were cast online in parliamentary elections since 2015. Centre went from 9% to 31% between 2015 and 2023, and the Social Democrats from 34% to 59%. EKRE's rose to 33% in 2019, then slipped to 28%.",
+      "resources": [
+        "votes-by-party"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "padding": {
+          "left": 5,
+          "top": 5,
+          "bottom": 5,
+          "right": 64
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum.election_date) ? utcyear(datum.election_date) : toNumber(slice(datum.election_date, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.election_type == 'Parliamentary'"
+          },
+          {
+            "calculate": "datum.party == \"EKRE (Conservative People's Party)\" ? 'EKRE' : datum.party == 'Social Democratic Party' ? 'Social Democrats' : replace(datum.party, ' Party', '')",
+            "as": "p"
+          },
+          {
+            "filter": "indexof([\"Reform\", \"Social Democrats\", \"Isamaa\", \"Centre\", \"EKRE\"], datum.p) >= 0"
+          },
+          {
+            "calculate": "toNumber(datum.online_share_pct)",
+            "as": "v"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal",
+                "axis": {
+                  "title": "Parliamentary election",
+                  "labelAngle": 0,
+                  "grid": false
+                },
+                "scale": {
+                  "padding": 0.15
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    80
+                  ]
+                },
+                "axis": {
+                  "title": "Party's votes cast online, %",
+                  "values": [
+                    0,
+                    20,
+                    40,
+                    60,
+                    80
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "color": {
+                "field": "p",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "Social Democrats",
+                    "Isamaa",
+                    "Centre",
+                    "EKRE"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#8b929d",
+                    "#8b929d",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "p",
+                  "type": "nominal",
+                  "title": "Party"
+                },
+                {
+                  "field": "yr",
+                  "type": "ordinal",
+                  "title": "Election"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Votes cast online, %",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last"
+              },
+              {
+                "calculate": "datum.p + ' ' + format(datum.v, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 12,
+              "fontWeight": 600,
+              "clip": false
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal",
+                "axis": {
+                  "title": "Parliamentary election",
+                  "labelAngle": 0,
+                  "grid": false
+                },
+                "scale": {
+                  "padding": 0.15
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    80
+                  ]
+                },
+                "axis": {
+                  "title": "Party's votes cast online, %",
+                  "values": [
+                    0,
+                    20,
+                    40,
+                    60,
+                    80
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "color": {
+                "field": "p",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "Reform",
+                    "Social Democrats",
+                    "Isamaa",
+                    "Centre",
+                    "EKRE"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#8b929d",
+                    "#8b929d",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "online-share-by-municipality",
+      "title": "In Harku, next to Tallinn, 63% of votes were online in 2025; in Narva, 25%",
+      "description": "Share of votes cast online in the October 2025 local elections, in the 15 municipalities with the most votes. The country as a whole was at 46% and Tallinn close to it. Harku, Rae and Viimsi, all next to Tallinn, were at 59% or more. Narva and Kohtla-Järve, in the north-east, were at a third or less.",
+      "resources": [
+        "votes-by-municipality"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "calculate": "isDate(datum.election_date) ? utcyear(datum.election_date) : toNumber(slice(datum.election_date, 0, 4))",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr == 2025 && datum.election_type == 'Local'"
+          },
+          {
+            "calculate": "toNumber(datum.votes)",
+            "as": "n"
+          },
+          {
+            "calculate": "toNumber(datum.online_share_pct)",
+            "as": "v"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "rk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "n",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rk <= 15"
+          },
+          {
+            "calculate": "replace(replace(datum.municipality, ' vald', ''), ' linn', '')",
+            "as": "m"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "y": {
+                "field": "m",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 12,
+                  "labelColor": "#111827",
+                  "labelPadding": 6
+                },
+                "scale": {
+                  "paddingInner": 0.3
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ]
+                },
+                "axis": {
+                  "title": "Votes cast online, %",
+                  "values": [
+                    0,
+                    20,
+                    40,
+                    60
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "indexof(['Harku','Tallinn','Narva'], datum.m) >= 0",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "municipality",
+                  "type": "nominal",
+                  "title": "Municipality"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Votes cast online, %",
+                  "format": ".1f"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "title": "Valid votes",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "calculate": "format(datum.v, '.0f') + '%'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "m",
+                "type": "nominal",
+                "sort": {
+                  "field": "v",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "title": null,
+                  "ticks": false,
+                  "domain": false,
+                  "labelFontSize": 12,
+                  "labelColor": "#111827",
+                  "labelPadding": 6
+                },
+                "scale": {
+                  "paddingInner": 0.3
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    70
+                  ]
+                },
+                "axis": {
+                  "title": "Votes cast online, %",
+                  "values": [
+                    0,
+                    20,
+                    40,
+                    60
+                  ],
+                  "gridColor": "#e5e7eb"
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

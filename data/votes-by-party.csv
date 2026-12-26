@@ -1,0 +1,102 @@
+election_date,election_type,party,votes,online_votes,paper_votes,online_share_pct,share_of_all_votes_pct,share_of_online_votes_pct,share_of_paper_votes_pct
+2013-10-20,Local,Centre Party,199876,12442,187434,6.2,32.0,9.3,38.1
+2013-10-20,Local,Local lists,140679,34632,106047,24.6,22.5,25.9,21.6
+2013-10-20,Local,Isamaa,107780,34743,73037,32.2,17.2,26.0,14.9
+2013-10-20,Local,Reform Party,85850,28756,57094,33.5,13.7,21.5,11.6
+2013-10-20,Local,Social Democratic Party,78493,19790,58703,25.2,12.6,14.8,11.9
+2013-10-20,Local,EKRE (Conservative People's Party),8337,2214,6123,26.6,1.3,1.7,1.2
+2013-10-20,Local,Independent candidates,4283,1081,3202,25.2,0.7,0.8,0.7
+2013-10-20,Local,United Left Party,36,3,33,8.3,0.0,0.0,0.0
+2014-05-25,European,Reform Party,79849,33385,46464,41.8,24.3,32.4,20.6
+2014-05-25,European,Centre Party,73419,6071,67348,8.3,22.4,5.9,29.9
+2014-05-25,European,Independent candidates,66293,23921,42372,36.1,20.2,23.2,18.8
+2014-05-25,European,Isamaa,45765,19327,26438,42.2,13.9,18.7,11.7
+2014-05-25,European,Social Democratic Party,44550,15552,28998,34.9,13.6,15.1,12.9
+2014-05-25,European,EKRE (Conservative People's Party),13247,2832,10415,21.4,4.0,2.7,4.6
+2014-05-25,European,Independence Party,4158,1566,2592,37.7,1.3,1.5,1.2
+2014-05-25,European,Greens,986,418,568,42.4,0.3,0.4,0.3
+2014-05-25,European,United Left Party,226,33,193,14.6,0.1,0.0,0.1
+2015-03-01,Parliamentary,Reform Party,158971,66283,92688,41.7,27.7,37.6,23.3
+2015-03-01,Parliamentary,Centre Party,142460,13437,129023,9.4,24.8,7.6,32.4
+2015-03-01,Parliamentary,Social Democratic Party,87190,29791,57399,34.2,15.2,16.9,14.4
+2015-03-01,Parliamentary,Isamaa,78697,30299,48398,38.5,13.7,17.2,12.2
+2015-03-01,Parliamentary,Free Party,49883,21129,28754,42.4,8.7,12.0,7.2
+2015-03-01,Parliamentary,EKRE (Conservative People's Party),46772,12167,34605,26.0,8.1,6.9,8.7
+2015-03-01,Parliamentary,Greens,5193,2118,3075,40.8,0.9,1.2,0.8
+2015-03-01,Parliamentary,People's Unity Party,2289,586,1703,25.6,0.4,0.3,0.4
+2015-03-01,Parliamentary,Independence Party,1047,185,862,17.7,0.2,0.1,0.2
+2015-03-01,Parliamentary,Independent candidates,887,263,624,29.7,0.2,0.1,0.2
+2015-03-01,Parliamentary,United Left Party,764,70,694,9.2,0.1,0.0,0.2
+2017-10-15,Local,Centre Party,158952,18722,140230,11.8,27.3,10.1,35.4
+2017-10-15,Local,Local lists,156003,52960,103043,33.9,26.8,28.5,26.0
+2017-10-15,Local,Reform Party,113538,55220,58318,48.6,19.5,29.7,14.7
+2017-10-15,Local,Social Democratic Party,60299,25283,35016,41.9,10.4,13.6,8.8
+2017-10-15,Local,Isamaa,46394,18855,27539,40.6,8.0,10.1,6.9
+2017-10-15,Local,EKRE (Conservative People's Party),39003,11219,27784,28.8,6.7,6.0,7.0
+2017-10-15,Local,Greens,4669,2369,2300,50.7,0.8,1.3,0.6
+2017-10-15,Local,Independent candidates,2557,1105,1452,43.2,0.4,0.6,0.4
+2017-10-15,Local,United Left Party,1127,138,989,12.2,0.2,0.1,0.2
+2019-03-03,Parliamentary,Reform Party,162363,98732,63631,60.8,28.9,40.0,20.3
+2019-03-03,Parliamentary,Centre Party,129618,28826,100792,22.2,23.1,11.7,32.1
+2019-03-03,Parliamentary,EKRE (Conservative People's Party),99671,33302,66369,33.4,17.8,13.5,21.1
+2019-03-03,Parliamentary,Isamaa,64219,31014,33205,48.3,11.4,12.6,10.6
+2019-03-03,Parliamentary,Social Democratic Party,55175,28276,26899,51.2,9.8,11.4,8.6
+2019-03-03,Parliamentary,Estonia 200,24448,13700,10748,56.0,4.4,5.5,3.4
+2019-03-03,Parliamentary,Greens,10227,5632,4595,55.1,1.8,2.3,1.5
+2019-03-03,Parliamentary,Biodiversity Party,6858,3799,3059,55.4,1.2,1.5,1.0
+2019-03-03,Parliamentary,Free Party,6461,2968,3493,45.9,1.2,1.2,1.1
+2019-03-03,Parliamentary,Independent candidates,1590,643,947,40.4,0.3,0.3,0.3
+2019-03-03,Parliamentary,United Left Party,511,149,362,29.2,0.1,0.1,0.1
+2019-05-26,European,Reform Party,87160,54501,32659,62.5,26.2,35.1,18.5
+2019-05-26,European,Social Democratic Party,77375,40094,37281,51.8,23.3,25.8,21.1
+2019-05-26,European,Centre Party,47799,10477,37322,21.9,14.4,6.7,21.1
+2019-05-26,European,EKRE (Conservative People's Party),42265,11923,30342,28.2,12.7,7.7,17.2
+2019-05-26,European,Isamaa,34188,15755,18433,46.1,10.3,10.1,10.4
+2019-05-26,European,Independent candidates,23621,11105,12516,47.0,7.1,7.1,7.1
+2019-05-26,European,Estonia 200,10700,6910,3790,64.6,3.2,4.4,2.1
+2019-05-26,European,Greens,5824,3133,2691,53.8,1.8,2.0,1.5
+2019-05-26,European,Biodiversity Party,2951,1492,1459,50.6,0.9,1.0,0.8
+2019-05-26,European,United Left Party,221,58,163,26.2,0.1,0.0,0.1
+2021-10-17,Local,Centre Party,142610,42748,99862,30.0,24.4,15.6,32.1
+2021-10-17,Local,Local lists,141867,70556,71311,49.7,24.3,25.8,22.9
+2021-10-17,Local,Reform Party,101387,64459,36928,63.6,17.3,23.6,11.9
+2021-10-17,Local,EKRE (Conservative People's Party),77339,24232,53107,31.3,13.2,8.9,17.1
+2021-10-17,Local,Isamaa,48874,25804,23070,52.8,8.4,9.4,7.4
+2021-10-17,Local,Estonia 200,35351,23514,11837,66.5,6.0,8.6,3.8
+2021-10-17,Local,Social Democratic Party,29105,17293,11812,59.4,5.0,6.3,3.8
+2021-10-17,Local,Greens,6314,4050,2264,64.1,1.1,1.5,0.7
+2021-10-17,Local,Independent candidates,1772,793,979,44.8,0.3,0.3,0.3
+2021-10-17,Local,Party for the Future,282,171,111,60.6,0.0,0.1,0.0
+2023-03-05,Parliamentary,Reform Party,190632,130072,60560,68.2,31.2,41.7,20.3
+2023-03-05,Parliamentary,EKRE (Conservative People's Party),97966,27363,70603,27.9,16.1,8.8,23.7
+2023-03-05,Parliamentary,Centre Party,93254,28575,64679,30.6,15.3,9.2,21.7
+2023-03-05,Parliamentary,Estonia 200,81329,52574,28755,64.6,13.3,16.8,9.6
+2023-03-05,Parliamentary,Social Democratic Party,56584,33253,23331,58.8,9.3,10.7,7.8
+2023-03-05,Parliamentary,Isamaa,50118,24688,25430,49.3,8.2,7.9,8.5
+2023-03-05,Parliamentary,United Left Party,14605,2520,12085,17.3,2.4,0.8,4.1
+2023-03-05,Parliamentary,Parempoolsed (Right-wingers),14037,8328,5709,59.3,2.3,2.7,1.9
+2023-03-05,Parliamentary,Independent candidates,5888,1398,4490,23.7,1.0,0.4,1.5
+2023-03-05,Parliamentary,Greens,5886,3410,2476,57.9,1.0,1.1,0.8
+2024-06-09,European,Isamaa,79165,32926,46239,41.6,21.5,21.5,21.5
+2024-06-09,European,Social Democratic Party,71171,37777,33394,53.1,19.3,24.6,15.6
+2024-06-09,European,Reform Party,66014,40405,25609,61.2,17.9,26.4,11.9
+2024-06-09,European,EKRE (Conservative People's Party),54580,10502,44078,19.2,14.8,6.9,20.5
+2024-06-09,European,Centre Party,45758,8509,37249,18.6,12.4,5.6,17.3
+2024-06-09,European,Parempoolsed (Right-wingers),25186,14816,10370,58.8,6.8,9.7,4.8
+2024-06-09,European,KOOS,11503,1413,10090,12.3,3.1,0.9,4.7
+2024-06-09,European,Estonia 200,9587,5063,4524,52.8,2.6,3.3,2.1
+2024-06-09,European,Independent candidates,2763,753,2010,27.3,0.8,0.5,0.9
+2024-06-09,European,Greens,2248,1104,1144,49.1,0.6,0.7,0.5
+2025-10-19,Local,Local lists,141148,70496,70652,49.9,23.9,26.0,22.0
+2025-10-19,Local,Centre Party,124879,31031,93848,24.8,21.1,11.5,29.3
+2025-10-19,Local,Isamaa,109799,52882,56917,48.2,18.6,19.5,17.7
+2025-10-19,Local,Reform Party,58995,38848,20147,65.8,10.0,14.3,6.3
+2025-10-19,Local,Social Democratic Party,58486,38513,19973,65.8,9.9,14.2,6.2
+2025-10-19,Local,EKRE (Conservative People's Party),48579,10037,38542,20.7,8.2,3.7,12.0
+2025-10-19,Local,Parempoolsed (Right-wingers),27686,18454,9232,66.7,4.7,6.8,2.9
+2025-10-19,Local,Estonia 200,9824,6767,3057,68.9,1.7,2.5,1.0
+2025-10-19,Local,KOOS,4462,709,3753,15.9,0.8,0.3,1.2
+2025-10-19,Local,Independent candidates,3120,1341,1779,43.0,0.5,0.5,0.6
+2025-10-19,Local,Estonian Nationalists and Conservatives,2493,598,1895,24.0,0.4,0.2,0.6
+2025-10-19,Local,Greens,1228,725,503,59.0,0.2,0.3,0.2
+2025-10-19,Local,Vabaerakond Aru Pähe,863,414,449,48.0,0.1,0.2,0.1
