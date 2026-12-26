@@ -1,7 +1,7 @@
 {
   "name": "estonia-online-voting",
   "title": "Estonia Online Voting by Party and Municipality",
-  "description": "Two in three Reform Party votes in Estonia's 2023 parliamentary election were cast online, against 28% for EKRE. Online and paper votes by party and municipality at every national and local election since 2013.",
+  "description": "Two in three Reform Party votes in Estonia's 2023 parliamentary election were cast online, against 28% for EKRE. Online and paper votes by party and municipality at every parliamentary, European and local election since 2013.",
   "keywords": [
     "Estonia online voting",
     "Estonia internet voting statistics",
@@ -176,7 +176,7 @@
           {
             "name": "municipality_code",
             "type": "string",
-            "description": "Code in EHAK, Estonia's official list of places. Four digits, with leading zeros."
+            "description": "Code in EHAK, Estonia's official list of places. Four digits, with leading zeros. Some places keep their name but get a new code, so match on county and name too."
           },
           {
             "name": "votes",
@@ -238,7 +238,7 @@
           {
             "name": "municipality_code",
             "type": "string",
-            "description": "Code in EHAK, Estonia's official list of places. Four digits, with leading zeros."
+            "description": "Code in EHAK, Estonia's official list of places. Four digits, with leading zeros. Some places keep their name but get a new code, so match on county and name too."
           },
           {
             "name": "party",
@@ -293,7 +293,7 @@
           {
             "name": "eligible_voters",
             "type": "integer",
-            "description": "People on the voter list. In the 2023 parliamentary election it also held 85,000 people registered abroad."
+            "description": "People on the voter list. From 2023 the parliamentary and European lists also hold people registered abroad, 85,000 in 2023."
           },
           {
             "name": "voters",
@@ -303,7 +303,7 @@
           {
             "name": "turnout_pct",
             "type": "number",
-            "description": "Voters as a percent of eligible voters. Not comparable across the change to the voter list."
+            "description": "Voters as a percent of eligible voters. Not comparable across changes to the voter list: people abroad were added in 2023, and citizens of non-EU countries left the local list in 2025."
           },
           {
             "name": "online_voters",
@@ -1089,7 +1089,7 @@
     {
       "name": "online-share-by-party",
       "title": "Two in three Reform votes came in online in 2023, and Centre's online share has tripled since 2015",
-      "description": "The share of each party's own votes that were cast online in parliamentary elections since 2015. Centre went from 9% to 31% between 2015 and 2023, and the Social Democrats from 34% to 59%. EKRE's rose to 33% in 2019, then slipped to 28%.",
+      "description": "The share of each party's own votes that were cast online, for the five parties that won seats in all three parliamentary elections since 2015. Centre went from 9% to 31% between 2015 and 2023, and the Social Democrats from 34% to 59%. EKRE's rose to 33% in 2019, then slipped to 28%.",
       "resources": [
         "votes-by-party"
       ],
@@ -1319,7 +1319,7 @@
             "as": "n"
           },
           {
-            "calculate": "toNumber(datum.online_share_pct)",
+            "calculate": "100 * toNumber(datum.online_votes) / toNumber(datum.votes)",
             "as": "v"
           },
           {
@@ -1376,7 +1376,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    70
+                    76
                   ]
                 },
                 "axis": {
@@ -1459,7 +1459,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    70
+                    76
                   ]
                 },
                 "axis": {

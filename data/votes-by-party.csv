@@ -74,7 +74,7 @@ election_date,election_type,party,votes,online_votes,paper_votes,online_share_pc
 2023-03-05,Parliamentary,Social Democratic Party,56584,33253,23331,58.8,9.3,10.7,7.8
 2023-03-05,Parliamentary,Isamaa,50118,24688,25430,49.3,8.2,7.9,8.5
 2023-03-05,Parliamentary,United Left Party,14605,2520,12085,17.3,2.4,0.8,4.1
-2023-03-05,Parliamentary,Parempoolsed (Right-wingers),14037,8328,5709,59.3,2.3,2.7,1.9
+2023-03-05,Parliamentary,Parempoolsed,14037,8328,5709,59.3,2.3,2.7,1.9
 2023-03-05,Parliamentary,Independent candidates,5888,1398,4490,23.7,1.0,0.4,1.5
 2023-03-05,Parliamentary,Greens,5886,3410,2476,57.9,1.0,1.1,0.8
 2024-06-09,European,Isamaa,79165,32926,46239,41.6,21.5,21.5,21.5
@@ -82,7 +82,7 @@ election_date,election_type,party,votes,online_votes,paper_votes,online_share_pc
 2024-06-09,European,Reform Party,66014,40405,25609,61.2,17.9,26.4,11.9
 2024-06-09,European,EKRE (Conservative People's Party),54580,10502,44078,19.2,14.8,6.9,20.5
 2024-06-09,European,Centre Party,45758,8509,37249,18.6,12.4,5.6,17.3
-2024-06-09,European,Parempoolsed (Right-wingers),25186,14816,10370,58.8,6.8,9.7,4.8
+2024-06-09,European,Parempoolsed,25186,14816,10370,58.8,6.8,9.7,4.8
 2024-06-09,European,KOOS,11503,1413,10090,12.3,3.1,0.9,4.7
 2024-06-09,European,Estonia 200,9587,5063,4524,52.8,2.6,3.3,2.1
 2024-06-09,European,Independent candidates,2763,753,2010,27.3,0.8,0.5,0.9
@@ -93,7 +93,7 @@ election_date,election_type,party,votes,online_votes,paper_votes,online_share_pc
 2025-10-19,Local,Reform Party,58995,38848,20147,65.8,10.0,14.3,6.3
 2025-10-19,Local,Social Democratic Party,58486,38513,19973,65.8,9.9,14.2,6.2
 2025-10-19,Local,EKRE (Conservative People's Party),48579,10037,38542,20.7,8.2,3.7,12.0
-2025-10-19,Local,Parempoolsed (Right-wingers),27686,18454,9232,66.7,4.7,6.8,2.9
+2025-10-19,Local,Parempoolsed,27686,18454,9232,66.7,4.7,6.8,2.9
 2025-10-19,Local,Estonia 200,9824,6767,3057,68.9,1.7,2.5,1.0
 2025-10-19,Local,KOOS,4462,709,3753,15.9,0.8,0.3,1.2
 2025-10-19,Local,Independent candidates,3120,1341,1779,43.0,0.5,0.5,0.6

@@ -50,7 +50,7 @@ PARTIES = {
     "eestimaa ühendatud vasakpartei": "United Left Party",
     "elurikkuse erakond": "Biodiversity Party",
     "eesti tulevikuerakond": "Party for the Future",
-    "erakond parempoolsed": "Parempoolsed (Right-wingers)",
+    "erakond parempoolsed": "Parempoolsed",
     "rahva ühtsuse erakond": "People's Unity Party",
     "eesti iseseisvuspartei": "Independence Party",
     "eesti rahvuslased ja konservatiivid": "Estonian Nationalists and Conservatives",
