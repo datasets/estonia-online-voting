@@ -4,7 +4,7 @@ Estonians can vote online or on paper, and the two groups choose differently. In
 
 - **Online and paper voters had different favourites in the last three parliamentary elections.** Reform led online in 2015, 2019 and 2023, and won all three. Centre led on paper in 2015 and 2019, and EKRE in 2023.
 - **Online votes passed half of the total once, in March 2023, at 51%.** They were 21% in the 2013 local elections and 46% in the 2025 ones.
-- **Centre's voters moved online late.** Its online share went from 9% of its votes in 2015 to 31% in 2023, while Reform's went from 42% to 68%.
+- **Centre started low and tripled.** 9% of its votes came in online in 2015 and 31% in 2023. Reform went from 42% to 68%.
 - **Place matters as much as party.** In the 2025 local elections 63% of votes in Harku, next to Tallinn, were cast online. In Narva, on the Russian border, it was 25%. Even there, 60% of Reform's 154 votes came in online.
 
 ## Data
@@ -21,7 +21,7 @@ Estonians can vote online or on paper, and the two groups choose differently. In
 - **Turnout before and after 2023 is not comparable.** The voter list for that election included 85,000 people registered abroad; earlier parliamentary lists did not.
 - **Municipalities add up to a little less than the country** in parliamentary and European elections. Votes from abroad and, since 2023, paper votes cast outside the home district are not assigned to a municipality.
 - **Municipal borders changed in 2017**, when 213 municipalities became 79. A few names are the same but the area is not.
-- **Party names are ours, in English.** Isamaa appears under one name throughout; until 2017 the source calls it Isamaa ja Res Publica Liit. In 2023 the United Left Party's figures are for its list.
+- **Party names are ours, in English.** Isamaa appears under one name throughout; until 2017 the source calls it Isamaa ja Res Publica Liit.
 - A paper vote cancels an online one, and only counted votes are here.
 
 ## Source and licence
@@ -30,4 +30,4 @@ State Electoral Office of Estonia, open data on elections: [2013 to 2019](https:
 
 ## Upkeep
 
-Updated monthly: a job checks the source and adds an election about two weeks after voting, once all votes are counted. The next is the parliamentary election in March 2027. Figures quoted here are from December 2026.
+Updated monthly: a job checks the source and adds an election once all votes are counted and two weeks have passed. The next is the parliamentary election in March 2027. Figures quoted here are from December 2026.
