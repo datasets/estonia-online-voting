@@ -22,7 +22,7 @@ Estonians can vote online or on paper, and the two groups choose differently. In
 - **Turnout before and after 2023 is not comparable.** From 2023 the lists for parliamentary and European elections include people registered abroad, 85,000 of them in 2023; earlier parliamentary lists did not.
 - **Municipalities add up to a little less than the country** in parliamentary and European elections. Votes from abroad and, since 2023, paper votes cast outside the home district are not assigned to a municipality.
 - **Municipal borders changed in 2017**, when [213 municipalities became 79](https://www.fin.ee/en/administrative-territorial-reform). More than half of the names that carried on have a new code, usually because the area changed.
-- **Codes still change.** Eleven municipalities kept their name but got a new code between 2021 and 2025, Narva-Jõesuu and Saue among them. Match on county and name as well as code.
+- **Codes still change.** Eleven municipalities kept their name but got a new code between 2017 and 2025, Narva-Jõesuu and Saue among them. Match on county and name as well as code.
 - **Party names are ours, in English.** Isamaa appears under one name throughout; until 2017 the source calls it Isamaa ja Res Publica Liit.
 - A paper vote cancels an online one, and only counted votes are here.
 
